@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نقاء</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="tiles" aria-hidden="true" width="100%" height="100%"><defs>
+<pattern id="p" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M24 2 30 18 46 24 30 30 24 46 18 30 2 24 18 18Z" fill="none" stroke="#e8b95a" stroke-opacity=".07"/></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
+
+<main>
+  <header>
+    <h1>نقاء</h1>
+    <span class="tag">على جهازك فقط</span>
+  </header>
+
+  <section class="hero">
+    <button id="orb" class="orb" aria-pressed="true" aria-label="تشغيل أو إيقاف الحماية">
+      <span class="wave"></span><span class="wave w2"></span>
+      <svg viewBox="-100 -100 200 200" class="star">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#c8902f"/></linearGradient>
+          <radialGradient id="c" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7ff5e6"/><stop offset="1" stop-color="#1f8fb0"/></radialGradient>
+        </defs>
+        <g class="spin"><circle r="92" class="dash"/><circle r="84" class="dash d2"/></g>
+        <g class="khatam">
+          <rect x="-48" y="-48" width="96" height="96" rx="6" class="sq"/>
+          <rect x="-48" y="-48" width="96" height="96" rx="6" class="sq" transform="rotate(45)"/>
+          <circle r="22" class="gem"/>
+        </g>
+      </svg>
+    </button>
+    <p id="state" class="state">الحماية شغّالة</p>
+    <p class="count"><b id="count">0</b> صورة حُجبت</p>
+  </section>
+
+  <section class="panel">
+    <div class="field">
+      <span>الحساسية</span>
+      <div class="seg" id="sens" role="radiogroup">
+        <i class="thumb"></i>
+        <button role="radio" data-v="low">خفيفة</button>
+        <button role="radio" data-v="medium">متوازنة</button>
+        <button role="radio" data-v="high">صارمة</button>
+      </div>
+      <small id="hint"></small>
+    </div>
+
+    <div class="field">
+      <span>قوة التمويه <em id="blurVal"></em></span>
+      <input type="range" id="blur" min="6" max="40" aria-label="قوة التمويه">
+    </div>
+
+    <label class="row"><span>أزيل التمويه عند المرور بالمؤشر</span><button class="sw" id="hover" role="switch"></button></label>
+    <label class="row"><span>افحص الفيديوهات</span><button class="sw" id="videos" role="switch"></button></label>
+  </section>
+
+  <footer><button id="reset">إعادة ضبط العدّاد</button></footer>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>
