@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "نقاء",
+  "version": "0.1.0",
+  "description": "يحجب الصور والفيديوهات الفاضحة تلقائياً، والمعالجة كلها على جهازك.",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_start", "all_frames": true }],
+  "action": { "default_popup": "popup/popup.html", "default_title": "نقاء" }
+}
